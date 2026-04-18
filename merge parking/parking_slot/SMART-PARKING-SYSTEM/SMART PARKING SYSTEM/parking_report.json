@@ -1,0 +1,51 @@
+{
+  "timestamp": "2025-12-26T23:43:38.877793",
+  "timestamp_readable": "2025-12-26 23:43:38",
+  "total_slots": 36,
+  "occupied_slots": 0,
+  "vacant_slots": 36,
+  "occupancy_rate": 0.0,
+  "lanes": [
+    {
+      "lane_number": 1,
+      "occupied": 0,
+      "vacant": 6,
+      "occupancy_rate": 0.0
+    },
+    {
+      "lane_number": 2,
+      "occupied": 0,
+      "vacant": 6,
+      "occupancy_rate": 0.0
+    },
+    {
+      "lane_number": 3,
+      "occupied": 0,
+      "vacant": 6,
+      "occupancy_rate": 0.0
+    },
+    {
+      "lane_number": 4,
+      "occupied": 0,
+      "vacant": 6,
+      "occupancy_rate": 0.0
+    },
+    {
+      "lane_number": 5,
+      "occupied": 0,
+      "vacant": 6,
+      "occupancy_rate": 0.0
+    },
+    {
+      "lane_number": 6,
+      "occupied": 0,
+      "vacant": 6,
+      "occupancy_rate": 0.0
+    }
+  ],
+  "best_lane": 1,
+  "config": {
+    "bg_subtractor_type": "ABS_DIFF",
+    "confidence_threshold": 0.5
+  }
+}

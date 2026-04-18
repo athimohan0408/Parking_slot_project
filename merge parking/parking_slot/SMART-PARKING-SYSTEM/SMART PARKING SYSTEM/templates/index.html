@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark Pro | College Parking Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-area h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Video Section */
+        .video-card {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+
+        .video-stream {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            pointer-events: none;
+        }
+
+        .cam-label {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Plate List */
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .panel-card {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .panel-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .list-container {
+            overflow-y: auto;
+            max-height: 400px;
+        }
+
+        .plate-row {
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .plate-row:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .plate-number {
+            font-family: monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: #eee;
+            color: #222;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            border: 2px solid #333;
+        }
+
+        .plate-time {
+            color: var(--text-dim);
+            font-size: 0.75rem;
+        }
+
+        /* Slot View */
+        .slots-card {
+            padding: 1.5rem;
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .slot-box {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .slot-box.free {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .slot-box.occupied {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .slot-box.reserved {
+            background: rgba(139, 92, 246, 0.2);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.1);
+        }
+
+        .slot-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .slot-id {
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <h1><i class="fas fa-parking"></i> SMARTPARK PRO</h1>
+            </div>
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                SYSTEM LIVE: COLLEGE MAIN LOT
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Main Column -->
+            <div class="main-content">
+                <!-- Video Stream -->
+                <div class="video-card glass">
+                    <img src="/video_feed" class="video-stream" alt="Parking Stream">
+                    <div class="video-overlay">
+                        <span class="cam-label"><i class="fas fa-video"></i> CAM-01 [ENTRY & LOT]</span>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-item glass">
+                        <div class="stat-value" id="total-val">0</div>
+                        <div class="stat-label">Total Capacity</div>
+                    </div>
+                    <div class="stat-item glass" style="border-bottom: 4px solid var(--success);">
+                        <div class="stat-value" id="free-val" style="color: var(--success);">0</div>
+                        <div class="stat-label">Available</div>
+                    </div>
+                    <div class="stat-item glass" style="border-bottom: 4px solid var(--danger);">
+                        <div class="stat-value" id="occ-val" style="color: var(--danger);">0</div>
+                        <div class="stat-label">Occupied</div>
+                    </div>
+                </div>
+
+                <!-- Slots Grid -->
+                <div class="slots-card glass">
+                    <div class="panel-header">
+                        <span class="panel-title">Lot Map Visualization</span>
+                        <div style="font-size: 0.8rem; color: var(--text-dim);">
+                            <span style="margin-right: 1rem;"><i class="fas fa-square"
+                                    style="color: var(--success);"></i> Free</span>
+                            <span style="margin-right: 1rem;"><i class="fas fa-square" style="color: #a78bfa;"></i>
+                                Reserved</span>
+                            <span><i class="fas fa-square" style="color: var(--danger);"></i> Occupied</span>
+                        </div>
+                    </div>
+                    <div id="slots-container" class="slots-grid">
+                        <!-- Slots injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Column -->
+            <div class="side-panel">
+                <!-- Log -->
+                <div class="panel-card glass">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fas fa-id-card"></i> Live ALPR Log</span>
+                        <i class="fas fa-sync-alt fa-spin" style="color: var(--primary);"></i>
+                    </div>
+                    <div id="plates-list" class="list-container">
+                        <!-- Plates injected here -->
+                        <div style="text-align: center; padding: 2rem; color: var(--text-dim);">
+                            Waiting for vehicle entry...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="panel-card glass"
+                    style="flex: 0; background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(16, 185, 129, 0.1)); border: 1px solid rgba(255,255,255,0.15);">
+                    <div class="panel-title" style="margin-bottom: 0.75rem; color: var(--primary-light);">Driver
+                        Self-Service</div>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <img id="driver-qr"
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=http://localhost:5000/driver"
+                            alt="QR Code" style="border-radius: 0.5rem; border: 4px solid white;">
+                        <div>
+                            <p
+                                style="font-size: 0.85rem; color: var(--text-main); font-weight: 600; margin-bottom: 0.25rem;">
+                                Scan to Find a Slot</p>
+                            <p style="font-size: 0.75rem; color: var(--text-dim); line-height: 1.4;">Drivers can scan
+                                this QR to automatically find and reserve their nearest available parking slot.</p>
+                            <a href="/driver" target="_blank"
+                                style="display: inline-block; margin-top: 0.5rem; color: var(--primary-light); font-size: 0.75rem; text-decoration: none; border-bottom: 1px solid;">Open
+                                Driver Portal <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card glass" style="flex: 0;">
+                    <div class="panel-title" style="margin-bottom: 0.5rem;">System Intelligence</div>
+                    <p style="font-size: 0.875rem; color: var(--text-dim); line-height: 1.5;">
+                        Using YOLOv8 for real-time license plate detection and custom image processing for slot
+                        occupancy.
+                        Tracking is managed via SORT algorithm.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function updateData() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+
+                if (data.success) {
+                    // Update stats
+                    document.getElementById('total-val').innerText = data.stats.total;
+                    document.getElementById('free-val').innerText = data.stats.free;
+                    document.getElementById('occ-val').innerText = data.stats.occupied;
+
+                    // Update plates list
+                    const plateList = document.getElementById('plates-list');
+                    if (data.recent_plates.length > 0) {
+                        plateList.innerHTML = data.recent_plates.map(plate => `
+                            <div class="plate-row">
+                                <span class="plate-number">${plate.plate}</span>
+                                <div style="text-align: right">
+                                    <div class="plate-time">${plate.time}</div>
+                                    <div style="font-size: 0.6rem; color: var(--success)">MATCH CONF: ${(plate.conf * 100).toFixed(0)}%</div>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+
+                // Update slots
+                const slotResponse = await fetch('/api/slots');
+                const slotData = await slotResponse.json();
+                if (slotData.success) {
+                    const slotContainer = document.getElementById('slots-container');
+                    slotContainer.innerHTML = slotData.data.map(slot => {
+                        let statusClass = 'free';
+                        let icon = 'fa-check';
+                        if (slot.assigned_plate) {
+                            statusClass = 'reserved';
+                            icon = 'fa-id-card';
+                        } else if (slot.is_occupied) {
+                            statusClass = 'occupied';
+                            icon = 'fa-car';
+                        }
+                        return `
+                            <div class="slot-box ${statusClass}" title="${slot.assigned_plate ? 'Reserved for: ' + slot.assigned_plate : ''}">
+                                <span class="slot-id">${slot.slot_id}</span>
+                                <i class="fas ${icon}"></i>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+            } catch (error) {
+                console.error("Fetch error:", error);
+            }
+        }
+
+        // Poll every 1 second for snappy updates
+        setInterval(updateData, 1000);
+        updateData();
+    </script>
+</body>
+
+</html>
